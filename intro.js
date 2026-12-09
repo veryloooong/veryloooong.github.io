@@ -29,12 +29,44 @@ function cubicBezier(progress, x1, y1, x2, y2) {
   return coordinate((left + right) / 2, y1, y2);
 }
 
+function setupOceanBackground() {
+  const video = document.querySelector("#ocean-video");
+  const toggle = document.querySelector(".ocean-toggle");
+  let pausedByVisitor = false;
+
+  function updatePlayback() {
+    toggle.hidden = reducedMotion.matches || Boolean(video.error);
+    if (toggle.hidden || pausedByVisitor) {
+      video.pause();
+      return;
+    }
+
+    if (!video.hasAttribute("src")) video.src = video.dataset.src;
+    video.play().catch(() => {});
+  }
+
+  function updateLabel() {
+    toggle.textContent = video.paused ? "Play waves" : "Pause waves";
+  }
+
+  toggle.addEventListener("click", () => {
+    pausedByVisitor = !video.paused;
+    updatePlayback();
+  });
+  video.addEventListener("play", updateLabel);
+  video.addEventListener("pause", updateLabel);
+  video.addEventListener("error", updatePlayback);
+  reducedMotion.addEventListener("change", updatePlayback);
+  updatePlayback();
+}
+
 const playOnLoad = !reducedMotion.matches && !history.state?.letterPosition && !hasSeenIntro();
 if (playOnLoad) {
   document.documentElement.classList.add("intro-running");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  setupOceanBackground();
   const viewport = document.querySelector("#viewport");
   const replay = viewport.querySelector(".replay");
   const scrollBack = document.querySelector(".scroll-back");
