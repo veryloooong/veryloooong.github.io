@@ -1,48 +1,249 @@
-:root {
-  font-family: Inter, sans-serif;
-  font-feature-settings: "liga" 1, "calt" 1;
+@font-face {
+  font-family: "Obel Mono";
+  src: url("assets/ObelMono-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-@supports (font-variation-settings: normal) {
-  :root {
-    font-family: InterVariable, sans-serif;
-  }
+:root {
+  font-family: "Obel Mono", ui-monospace, monospace;
+  color: #1a1916;
+  background: #f6f4ec;
 }
 
 body {
-  background-color: #f0f0f0;
   margin: 0;
-  padding: 0;
 }
 
 /* header styling */
-header {
-  background-color: #fff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 1rem 0;
-}
-header > nav > ul {
+.intro-caption {
+  position: relative;
+  z-index: 1;
   display: flex;
-  justify-content: center;
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  gap: 1rem;
+  align-items: center;
+  gap: .75rem;
+  min-block-size: var(--caption-height);
 }
-.header-link {
-  color: #000;
+
+.greeting {
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+}
+
+.replay {
+  min-block-size: var(--caption-height);
+  padding-inline: .55rem;
+  border: 1px solid #79766f;
+  border-radius: .2rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .75rem;
+  cursor: pointer;
+}
+
+.replay:hover:not([aria-disabled="true"]) {
+  background: #eae7de;
+}
+
+.replay[aria-disabled="true"] {
+  opacity: .55;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .replay {
+    display: none;
+  }
+}
+
+.wordmark {
+  position: relative;
+  font-size: max(
+    1rem,
+    100cqh - var(--intro-top-inset) - var(--caption-height) - var(--intro-bottom-inset)
+  );
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  /* Raise Obel Mono's baseline so the username's ink fits the available height. */
+  transform: translateY(-.11em);
+}
+
+.wordmark h1 {
+  margin: 0;
+  font: inherit;
+}
+
+.letter-labels {
+  position: absolute;
+  /* The five letters in “veryl” precede the four o cells. */
+  inset-inline-start: 5ch;
+  inset-block-start: .59em;
+  block-size: .57em;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1ch;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.letter-link {
+  display: grid;
+  place-items: center;
+  inline-size: 80%;
+  block-size: 100%;
+  margin-inline: auto;
+  border-radius: 44%;
+  color: inherit;
   text-decoration: none;
+  pointer-events: auto;
+}
+
+.letter-link[hidden] {
+  display: none;
+}
+
+.letter-opening {
+  display: grid;
+  place-items: center;
+  inline-size: 44%;
+  block-size: 63%;
+}
+
+.letter-name {
+  max-inline-size: 95%;
+  font-size: clamp(.625rem, .029em, 1.375rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.letter-link:hover .letter-name,
+.letter-link:focus-visible .letter-name {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.letter-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .035em;
+}
+
+.intro-running .intro-caption {
+  animation: fade-in 440ms ease-out both;
+}
+
+.intro-running h1 {
+  clip-path: inset(-25% var(--unrevealed, 100%) -25% 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter-link:not([hidden]) .letter-name {
+    animation: fade-in 160ms ease-out both;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* main styling */
-main {
-  margin-top: 2rem;
-  padding: 0 1rem;
+#viewport {
+  --intro-top-inset: 24px;
+  --intro-bottom-inset: 32px;
+  --caption-height: 2rem;
+  block-size: 100svh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #79766f transparent;
 }
-.hero > h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  text-align: center;
-  margin: 0;
-  padding: 0;
+
+#viewport:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.intro {
+  block-size: 100%;
+  container-type: size;
+}
+
+.intro header {
+  inline-size: max-content;
+  padding-block: var(--intro-top-inset) var(--intro-bottom-inset);
+  padding-inline: 4vw;
+}
+
+.section-page {
+  box-sizing: border-box;
+  max-inline-size: 56rem;
+  margin-inline: auto;
+  padding: 24px max(4vw, 24px) 4rem;
+}
+
+.section-back {
+  color: inherit;
+  font-size: .875rem;
+  text-underline-offset: .2em;
+}
+
+.section-page h1 {
+  inline-size: fit-content;
+  margin: clamp(3rem, 9vh, 7rem) 0 1.75rem;
+  font-size: clamp(2.5rem, 9vw, 6rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.section-page p {
+  max-inline-size: 60ch;
+  margin: 0 0 1.25rem;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  line-height: 1.75;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(section-title),
+::view-transition-new(section-title) {
+  mix-blend-mode: normal;
+}
+
+:root:active-view-transition-type(open-section)::view-transition-old(root),
+:root:active-view-transition-type(close-section)::view-transition-new(root) {
+  animation: none;
+}
+
+:root:active-view-transition-type(open-section)::view-transition-new(root) {
+  animation: expand-section 560ms cubic-bezier(.25, .7, .3, 1) both;
+}
+
+:root:active-view-transition-type(close-section)::view-transition-old(root) {
+  z-index: 1;
+  animation: expand-section 560ms cubic-bezier(.25, .7, .3, 1) reverse both;
+}
+
+::view-transition-group(section-title) {
+  z-index: 2;
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(.25, .7, .3, 1);
+}
+
+@keyframes expand-section {
+  from {
+    clip-path: ellipse(var(--opening-rx) var(--opening-ry) at var(--opening-x) var(--opening-y));
+  }
+  to {
+    clip-path: ellipse(var(--opening-cover) var(--opening-cover) at var(--opening-x) var(--opening-y));
+  }
 }

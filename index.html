@@ -4,29 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preload" href="assets/ObelMono-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#viewport" blocking="render">
+  <script src="intro.js"></script>
+  <script src="section-navigation.js"></script>
   <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://rsms.me/">
-  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-  <title>Long's Website</title>
+  <title>veryloooong</title>
 </head>
 <body>
-  <!-- header -->
-  <header>
-    <nav>
-      <ul>
-        <li><a href="#" class="header-link">Home</a></li>
-        <li><a href="#" class="header-link">About</a></li>
-        <li><a href="#" class="header-link">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
   <!-- body -->
-  <main>
-    <section class="hero">
-      <h1>Welcome to Long's Website</h1>
-      <p>todo: finish this part</p>
-    </section>
+  <main id="viewport" tabindex="0">
+    <div class="intro">
+      <!-- header -->
+      <header>
+        <div class="intro-caption">
+          <p class="greeting">Hey, I am</p>
+          <button class="replay" type="button" hidden>Replay intro</button>
+        </div>
+        <div class="wordmark">
+          <h1>veryloooong</h1>
+          <div class="letter-labels">
+            <div>
+              <a class="letter-link" href="about/" hidden>
+                <span class="letter-opening"><span class="letter-name">About me</span></span>
+              </a>
+            </div>
+            <div>
+              <a class="letter-link" href="work/" hidden>
+                <span class="letter-opening"><span class="letter-name">What I do</span></span>
+              </a>
+            </div>
+            <div>
+              <a class="letter-link" href="blog/" hidden>
+                <span class="letter-opening"><span class="letter-name">My blog</span></span>
+              </a>
+            </div>
+            <div>
+              <a class="letter-link" href="contact/" hidden>
+                <span class="letter-opening"><span class="letter-name">Contact</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+    </div>
   </main>
 
   <!-- footer -->
