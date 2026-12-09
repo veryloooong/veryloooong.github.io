@@ -32,19 +32,38 @@ body {
   isolation: isolate;
 }
 
-.ocean-video {
+.ocean-background {
+  --ocean-tile-size: 28px;
   position: fixed;
   z-index: -1;
   inset: 0;
+  pointer-events: none;
+}
+
+.ocean-video,
+.ocean-tiles,
+.ocean-background::after {
+  position: absolute;
+  inset: 0;
   inline-size: 100%;
   block-size: 100%;
+}
+
+.ocean-video {
   object-fit: cover;
   opacity: .44;
-  pointer-events: none;
 }
 
 [data-theme="dark"] .ocean-video {
   opacity: .25;
+}
+
+.ocean-background::after {
+  content: "";
+  background-image: linear-gradient(to right, currentColor 2px, transparent 2px),
+    linear-gradient(to bottom, currentColor 2px, transparent 2px);
+  background-size: var(--ocean-tile-size) var(--ocean-tile-size);
+  opacity: .2;
 }
 
 /* header styling */

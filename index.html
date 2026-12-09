@@ -7,23 +7,26 @@
     <link rel="preload" href="assets/ObelMono-VF.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="expect" href="#viewport" blocking="render" />
     <script src="theme.js"></script>
+    <script src="ocean-tiles.js" defer></script>
     <script src="intro.js"></script>
     <script src="section-navigation.js"></script>
     <link rel="stylesheet" href="styles.css" />
     <title>veryloooong</title>
   </head>
   <body class="home-page">
-    <video
-      id="ocean-video"
-      class="ocean-video"
-      poster="assets/ocean-poster.webp"
-      data-src="assets/ocean-waves.mp4"
-      muted
-      loop
-      playsinline
-      preload="none"
-      aria-hidden="true"
-    ></video>
+    <div class="ocean-background" aria-hidden="true">
+      <video
+        id="ocean-video"
+        class="ocean-video"
+        poster="assets/ocean-poster.webp"
+        data-src="assets/ocean-waves.mp4"
+        muted
+        loop
+        playsinline
+        preload="none"
+      ></video>
+      <canvas class="ocean-tiles"></canvas>
+    </div>
 
     <div class="page-controls">
       <button class="scroll-back" type="button" inert><span aria-hidden="true">←</span> Back to start</button>

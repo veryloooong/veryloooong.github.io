@@ -18,6 +18,10 @@ function setupOceanBackground() {
     toggle.hidden = reducedMotion.matches || Boolean(video.error);
     if (toggle.hidden || pausedByVisitor) {
       video.pause();
+      if (reducedMotion.matches && video.hasAttribute("src")) {
+        video.removeAttribute("src");
+        video.load();
+      }
       return;
     }
 
