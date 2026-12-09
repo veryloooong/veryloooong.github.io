@@ -37,14 +37,22 @@ if (playOnLoad) {
 document.addEventListener("DOMContentLoaded", () => {
   const viewport = document.querySelector("#viewport");
   const replay = viewport.querySelector(".replay");
+  const scrollBack = document.querySelector(".scroll-back");
   const labels = viewport.querySelectorAll(".letter-link");
   let previousLeft = viewport.scrollLeft;
 
-  replay.addEventListener("click", () => runIntro(viewport, replay, labels));
+  replay.addEventListener("click", () => runIntro(viewport, replay, labels, true));
+  scrollBack.addEventListener("click", () => {
+    viewport.focus({ preventScroll: true });
+    viewport.scrollTo({ left: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+  });
   viewport.addEventListener("scroll", () => {
     const scrollLeft = viewport.scrollLeft;
     const distance = scrollLeft - previousLeft;
     previousLeft = scrollLeft;
+    const showScrollBack = scrollLeft > 1;
+    scrollBack.classList.toggle("is-visible", showScrollBack);
+    scrollBack.inert = !showScrollBack;
 
     if (replay.hidden) {
       const scrollEnd = viewport.scrollWidth - viewport.clientWidth;
@@ -69,9 +77,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 }, { once: true });
 
-async function runIntro(viewport, replay, labels) {
+async function runIntro(viewport, replay, labels, fadeFirst = false) {
   if (reducedMotion.matches || replay.getAttribute("aria-disabled") === "true") return;
 
+  const root = document.documentElement;
   const word = viewport.querySelector("h1");
   const interaction = new AbortController();
   const { signal } = interaction;
@@ -83,17 +92,12 @@ async function runIntro(viewport, replay, labels) {
   let frame;
   let start;
 
-  viewport.scrollLeft = 0;
-  document.documentElement.classList.add("intro-running");
   replay.setAttribute("aria-disabled", "true");
-  replay.hidden = true;
-  for (const label of labels) label.hidden = true;
-  if (restoreReplayFocus) viewport.focus({ preventScroll: true });
 
   function finish() {
     interaction.abort();
     cancelAnimationFrame(frame);
-    document.documentElement.classList.remove("intro-running");
+    root.classList.remove("intro-fading", "intro-running");
     word.style.removeProperty("--unrevealed");
     replay.removeAttribute("aria-disabled");
     try {
@@ -114,6 +118,7 @@ async function runIntro(viewport, replay, labels) {
     if (elapsed >= returnStart + returnTime) {
       viewport.scrollLeft = 0;
       finish();
+      for (const label of labels) label.hidden = false;
       if (restoreReplayFocus && document.activeElement === viewport && !replay.hidden) {
         replay.focus({ preventScroll: true });
       }
@@ -151,6 +156,20 @@ async function runIntro(viewport, replay, labels) {
       finish();
     }
   }, { signal });
+
+  if (fadeFirst) {
+    root.classList.add("intro-fading");
+    const [fade] = viewport.querySelector("header").getAnimations();
+    if (fade) await fade.finished.catch(() => {});
+    if (signal.aborted) return;
+  }
+
+  viewport.scrollLeft = 0;
+  root.classList.add("intro-running");
+  root.classList.remove("intro-fading");
+  replay.hidden = true;
+  for (const label of labels) label.hidden = true;
+  if (restoreReplayFocus) viewport.focus({ preventScroll: true });
 
   await document.fonts.ready;
   if (!signal.aborted) frame = requestAnimationFrame(animate);

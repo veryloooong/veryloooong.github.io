@@ -30,19 +30,24 @@ body {
   font-size: clamp(1rem, 1.4vw, 1.25rem);
 }
 
-.replay {
-  min-block-size: var(--caption-height);
-  padding-inline: .55rem;
+.replay,
+.scroll-back {
   border: 1px solid #79766f;
   border-radius: .2rem;
-  background: transparent;
   color: inherit;
   font: inherit;
   font-size: .75rem;
   cursor: pointer;
 }
 
-.replay:hover:not([aria-disabled="true"]) {
+.replay {
+  min-block-size: var(--caption-height);
+  padding-inline: .55rem;
+  background: transparent;
+}
+
+.replay:hover:not([aria-disabled="true"]),
+.scroll-back:hover {
   background: #eae7de;
 }
 
@@ -136,6 +141,10 @@ body {
   animation: fade-in 440ms ease-out both;
 }
 
+.intro-fading .intro header {
+  animation: fade-out 220ms ease-out both;
+}
+
 .intro-running h1 {
   clip-path: inset(-25% var(--unrevealed, 100%) -25% 0);
 }
@@ -149,6 +158,10 @@ body {
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
 }
 
 /* main styling */
@@ -167,6 +180,33 @@ body {
 #viewport:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
+}
+
+.scroll-back {
+  position: fixed;
+  z-index: 2;
+  inset-inline-end: max(24px, env(safe-area-inset-right, 0px));
+  inset-block-end: max(24px, env(safe-area-inset-bottom, 0px));
+  min-block-size: 2.75rem;
+  padding-inline: .85rem;
+  background: #f6f4ec;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 180ms ease-out, visibility 0s linear 180ms;
+}
+
+:root:not(.intro-fading, .intro-running) .scroll-back.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-back {
+    transition: none;
+  }
 }
 
 .intro {
