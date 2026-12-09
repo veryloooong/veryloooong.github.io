@@ -33,7 +33,7 @@
     if (!saved || !viewport) return;
 
     for (const link of viewport.querySelectorAll(".letter-link")) {
-      link.hidden = !saved.revealed.includes(pagePath(link.href));
+      link.hidden = !motion.matches && !saved.revealed.includes(pagePath(link.href));
     }
 
     const extent = viewport.scrollWidth - viewport.clientWidth;

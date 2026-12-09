@@ -9,26 +9,6 @@ function hasSeenIntro() {
   }
 }
 
-function cubicBezier(progress, x1, y1, x2, y2) {
-  if (progress === 0 || progress === 1) return progress;
-
-  function coordinate(t, first, second) {
-    const remaining = 1 - t;
-    return 3 * remaining ** 2 * t * first + 3 * remaining * t ** 2 * second + t ** 3;
-  }
-
-  // Find the curve point whose x-coordinate matches the elapsed progress.
-  let left = 0;
-  let right = 1;
-  for (let step = 0; step < 20; step += 1) {
-    const t = (left + right) / 2;
-    if (coordinate(t, x1, x2) < progress) left = t;
-    else right = t;
-  }
-
-  return coordinate((left + right) / 2, y1, y2);
-}
-
 function setupOceanBackground() {
   const video = document.querySelector("#ocean-video");
   const toggle = document.querySelector(".ocean-toggle");
@@ -57,6 +37,12 @@ function setupOceanBackground() {
   video.addEventListener("pause", updateLabel);
   video.addEventListener("error", updatePlayback);
   reducedMotion.addEventListener("change", updatePlayback);
+  window.addEventListener("pagehide", ({ persisted }) => {
+    if (persisted) video.pause();
+  });
+  window.addEventListener("pageshow", ({ persisted }) => {
+    if (persisted) updatePlayback();
+  });
   updatePlayback();
 }
 
@@ -73,6 +59,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const labels = viewport.querySelectorAll(".letter-link");
   let previousLeft = viewport.scrollLeft;
 
+  function revealLabels() {
+    for (const label of labels) label.hidden = false;
+  }
+
+  reducedMotion.addEventListener("change", ({ matches }) => {
+    if (matches) revealLabels();
+  });
   replay.addEventListener("click", () => runIntro(viewport, replay, labels, true));
   scrollBack.addEventListener("click", () => {
     viewport.focus({ preventScroll: true });
@@ -85,11 +78,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const showScrollBack = scrollLeft > 1;
     scrollBack.classList.toggle("is-visible", showScrollBack);
     scrollBack.inert = !showScrollBack;
-
-    if (replay.hidden) {
-      const scrollEnd = viewport.scrollWidth - viewport.clientWidth;
-      if (scrollEnd > 0 && scrollLeft >= scrollEnd - 1) replay.hidden = false;
-    }
 
     if (distance <= 0 || document.documentElement.classList.contains("intro-running")) return;
     const viewportCenter = viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
@@ -106,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     document.documentElement.classList.remove("intro-running");
     replay.hidden = false;
+    if (reducedMotion.matches) revealLabels();
   }
 }, { once: true });
 
@@ -113,16 +102,23 @@ async function runIntro(viewport, replay, labels, fadeFirst = false) {
   if (reducedMotion.matches || replay.getAttribute("aria-disabled") === "true") return;
 
   const root = document.documentElement;
-  const word = viewport.querySelector("h1");
+  const wordmark = viewport.querySelector(".wordmark");
+  const caret = wordmark.querySelector(".typing-caret");
+  const characterCount = wordmark.querySelector("h1").textContent.length;
   const interaction = new AbortController();
   const { signal } = interaction;
   const greetingTime = 620;
-  const revealTime = 1850;
-  const returnStart = greetingTime + revealTime + 240;
+  const characterTime = 90;
+  const typingEnd = greetingTime + characterCount * characterTime;
+  const blinkTime = 160;
+  const returnStart = typingEnd + 3 * blinkTime;
   const returnTime = 1150;
+  const scrollPadding = 24;
   const restoreReplayFocus = document.activeElement === replay;
   let frame;
   let start;
+  let typed = 0;
+  let returnFrom;
 
   replay.setAttribute("aria-disabled", "true");
 
@@ -130,7 +126,9 @@ async function runIntro(viewport, replay, labels, fadeFirst = false) {
     interaction.abort();
     cancelAnimationFrame(frame);
     root.classList.remove("intro-fading", "intro-running");
-    word.style.removeProperty("--unrevealed");
+    wordmark.style.removeProperty("--typed-width");
+    caret.style.removeProperty("visibility");
+    replay.hidden = false;
     replay.removeAttribute("aria-disabled");
     try {
       localStorage.setItem(introKey, "true");
@@ -157,19 +155,24 @@ async function runIntro(viewport, replay, labels, fadeFirst = false) {
       return;
     }
 
-    if (elapsed >= greetingTime) {
-      const scrollEnd = viewport.scrollWidth - viewport.clientWidth;
-      // const revealed = ease(Math.min(1, (elapsed - greetingTime) / revealTime));
-      const revealProgress = Math.min(1, (elapsed - greetingTime) / revealTime);
-      const revealed = cubicBezier(revealProgress, .9, .1, .45, .9);
-      const hidden = 1 - revealed;
-      word.style.setProperty("--unrevealed", `${hidden * 100}%`);
-
-      if (elapsed < returnStart) {
-        viewport.scrollLeft = Math.max(0, scrollEnd - word.offsetWidth * hidden);
-      } else {
-        viewport.scrollLeft = scrollEnd * (1 - ease((elapsed - returnStart) / returnTime));
+    if (elapsed >= greetingTime && typed < characterCount) {
+      const next = Math.min(characterCount, Math.floor((elapsed - greetingTime) / characterTime));
+      if (next !== typed) {
+        typed = next;
+        wordmark.style.setProperty("--typed-width", `${typed}ch`);
+        const overflow = caret.getBoundingClientRect().right + scrollPadding - viewport.getBoundingClientRect().right;
+        if (overflow > 0) viewport.scrollLeft += overflow;
       }
+    }
+
+    if (elapsed >= typingEnd) {
+      const blinking = elapsed >= typingEnd + blinkTime && elapsed < typingEnd + 2 * blinkTime;
+      caret.style.visibility = blinking || elapsed >= returnStart ? "hidden" : "visible";
+    }
+
+    if (elapsed >= returnStart) {
+      returnFrom ??= viewport.scrollLeft;
+      viewport.scrollLeft = returnFrom * (1 - ease((elapsed - returnStart) / returnTime));
     }
 
     frame = requestAnimationFrame(animate);

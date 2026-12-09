@@ -6,9 +6,22 @@
 }
 
 :root {
+  --foreground: #1a1916;
+  --background: #f6f4ec;
+  --control-border: #79766f;
+  --control-hover: #eae7de;
   font-family: "Obel Mono", ui-monospace, monospace;
-  color: #1a1916;
-  background: #f6f4ec;
+  color-scheme: light;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+:root[data-theme="dark"] {
+  --foreground: #f6f4ec;
+  --background: #1a1916;
+  --control-border: #9c978d;
+  --control-hover: #35322d;
+  color-scheme: dark;
 }
 
 body {
@@ -30,6 +43,10 @@ body {
   pointer-events: none;
 }
 
+[data-theme="dark"] .ocean-video {
+  opacity: .25;
+}
+
 /* header styling */
 .intro-caption {
   position: relative;
@@ -47,8 +64,9 @@ body {
 
 .replay,
 .scroll-back,
-.ocean-toggle {
-  border: 1px solid #79766f;
+.ocean-toggle,
+.theme-toggle {
+  border: 1px solid var(--control-border);
   border-radius: .2rem;
   color: inherit;
   font: inherit;
@@ -64,8 +82,13 @@ body {
 
 .replay:hover:not([aria-disabled="true"]),
 .scroll-back:hover,
-.ocean-toggle:hover {
-  background: #eae7de;
+.ocean-toggle:hover,
+.theme-toggle:hover {
+  background: var(--control-hover);
+}
+
+.theme-toggle[aria-pressed="true"] {
+  border-color: currentColor;
 }
 
 .replay[aria-disabled="true"] {
@@ -163,7 +186,22 @@ body {
 }
 
 .intro-running h1 {
-  clip-path: inset(-25% var(--unrevealed, 100%) -25% 0);
+  clip-path: inset(-25% max(0px, calc(100% - var(--typed-width, 0ch))) -25% 0);
+}
+
+.typing-caret {
+  position: absolute;
+  inset-block-start: .28em;
+  inset-inline-start: var(--typed-width, 0ch);
+  inline-size: max(2px, .025em);
+  block-size: .62em;
+  background: currentColor;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-running .typing-caret {
+  visibility: visible;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -191,7 +229,7 @@ body {
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
-  scrollbar-color: #79766f transparent;
+  scrollbar-color: var(--control-border) transparent;
 }
 
 #viewport:focus-visible {
@@ -199,38 +237,60 @@ body {
   outline-offset: -3px;
 }
 
-.scroll-back,
-.ocean-toggle {
-  position: fixed;
+.page-controls {
+  position: absolute;
   z-index: 2;
-  inset-block-end: max(24px, env(safe-area-inset-bottom, 0px));
-  min-block-size: 2.75rem;
-  padding-inline: .85rem;
-  background: #f6f4ec;
+  inset-block-start: max(24px, env(safe-area-inset-top, 0px));
+  inset-inline-end: max(24px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem;
 }
 
-.ocean-toggle {
-  inset-inline-start: max(24px, env(safe-area-inset-left, 0px));
+.page-controls button {
+  min-block-size: 2.75rem;
+  padding-inline: .85rem;
+  background: var(--background);
 }
 
 .scroll-back {
-  inset-inline-end: max(24px, env(safe-area-inset-right, 0px));
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 180ms ease-out, visibility 0s linear 180ms;
+  display: none;
 }
 
 :root:not(.intro-fading, .intro-running) .scroll-back.is-visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition-delay: 0s;
+  display: block;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scroll-back {
-    transition: none;
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-back.is-visible {
+    animation: fade-in 180ms ease-out;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-page {
+    display: flex;
+    flex-direction: column;
+    block-size: 100svh;
+  }
+
+  .home-page .page-controls {
+    position: relative;
+    inset: auto;
+    padding-block-start: max(24px, env(safe-area-inset-top, 0px));
+    padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+    gap: .25rem;
+  }
+
+  .home-page .page-controls button {
+    padding-inline: .25rem;
+  }
+
+  #viewport {
+    --intro-top-inset: 12px;
+    flex: 1;
+    min-block-size: 0;
   }
 }
 

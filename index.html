@@ -1,64 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="preload" href="assets/ObelMono-VF.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="expect" href="#viewport" blocking="render">
-  <script src="intro.js"></script>
-  <script src="section-navigation.js"></script>
-  <link rel="stylesheet" href="styles.css">
-  <title>veryloooong</title>
-</head>
-<body class="home-page">
-  <video id="ocean-video" class="ocean-video" poster="assets/ocean-poster.webp"
-    data-src="assets/ocean-waves.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="preload" href="assets/ObelMono-VF.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="expect" href="#viewport" blocking="render" />
+    <script src="theme.js"></script>
+    <script src="intro.js"></script>
+    <script src="section-navigation.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <title>veryloooong</title>
+  </head>
+  <body class="home-page">
+    <video
+      id="ocean-video"
+      class="ocean-video"
+      poster="assets/ocean-poster.webp"
+      data-src="assets/ocean-waves.mp4"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-hidden="true"
+    ></video>
 
-  <!-- body -->
-  <main id="viewport" tabindex="0">
-    <div class="intro">
-      <!-- header -->
-      <header>
-        <div class="intro-caption">
-          <p class="greeting">Hey, I am</p>
-          <button class="replay" type="button" hidden>Replay intro</button>
-        </div>
-        <div class="wordmark">
-          <h1>veryloooong</h1>
-          <div class="letter-labels">
-            <div>
-              <a class="letter-link" href="about/" hidden>
-                <span class="letter-opening"><span class="letter-name">About me</span></span>
-              </a>
-            </div>
-            <div>
-              <a class="letter-link" href="work/" hidden>
-                <span class="letter-opening"><span class="letter-name">What I do</span></span>
-              </a>
-            </div>
-            <div>
-              <a class="letter-link" href="blog/" hidden>
-                <span class="letter-opening"><span class="letter-name">My blog</span></span>
-              </a>
-            </div>
-            <div>
-              <a class="letter-link" href="contact/" hidden>
-                <span class="letter-opening"><span class="letter-name">Contact</span></span>
-              </a>
+    <div class="page-controls">
+      <button class="scroll-back" type="button" inert><span aria-hidden="true">←</span> Back to start</button>
+      <button class="ocean-toggle" type="button" aria-controls="ocean-video" hidden>Play waves</button>
+    </div>
+
+    <!-- body -->
+    <main id="viewport" tabindex="0">
+      <div class="intro">
+        <!-- header -->
+        <header>
+          <div class="intro-caption">
+            <p class="greeting">Hey, I am</p>
+            <button class="replay" type="button" hidden>Replay intro</button>
+          </div>
+          <div class="wordmark">
+            <h1>veryloooong.</h1>
+            <span class="typing-caret" aria-hidden="true"></span>
+            <div class="letter-labels">
+              <div>
+                <a class="letter-link" href="about/" hidden>
+                  <span class="letter-opening"><span class="letter-name">About me</span></span>
+                </a>
+              </div>
+              <div>
+                <a class="letter-link" href="work/" hidden>
+                  <span class="letter-opening"><span class="letter-name">What I do</span></span>
+                </a>
+              </div>
+              <div>
+                <a class="letter-link" href="blog/" hidden>
+                  <span class="letter-opening"><span class="letter-name">My blog</span></span>
+                </a>
+              </div>
+              <div>
+                <a class="letter-link" href="contact/" hidden>
+                  <span class="letter-opening"><span class="letter-name">Contact</span></span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </header>
-    </div>
-  </main>
+        </header>
+      </div>
+    </main>
 
-  <button class="scroll-back" type="button" inert>
-    <span aria-hidden="true">←</span> Back to start
-  </button>
-
-  <button class="ocean-toggle" type="button" aria-controls="ocean-video" hidden>Play waves</button>
-
-  <!-- footer -->
-</body>
+    <!-- footer -->
+  </body>
 </html>
