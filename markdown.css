@@ -292,38 +292,15 @@
   padding-block: .25rem;
 }
 
-@media (min-width: 64rem) {
-  body:has(> .blog-outline:not([hidden])) {
-    display: grid;
-    grid-template-columns: minmax(10rem, 14rem) minmax(0, 56rem);
-    align-items: start;
-    justify-content: center;
-    gap: clamp(1rem, 3vw, 3rem);
-    padding-inline: max(24px, 4vw);
-  }
-
+@media (min-width: 80rem) {
   .blog-outline,
   .blog-outline:has(details[open]) {
-    position: sticky;
-    inset: 24px auto auto;
-    inline-size: auto;
-    z-index: auto;
+    inset-block: 24px auto;
+    inline-size: min(14rem, 15vw);
   }
 
   .blog-outline nav {
     max-block-size: calc(100svh - 6rem);
-  }
-
-  .blog-outline:not([hidden]) ~ .section-page {
-    container-type: inline-size;
-    min-inline-size: 0;
-    margin-inline: 0;
-    padding-inline: 0;
-  }
-
-  .blog-outline:not([hidden]) ~ .section-page > h1 {
-    font-size: clamp(2.5rem, 11cqi, 6rem);
-    overflow-wrap: anywhere;
   }
 }
 

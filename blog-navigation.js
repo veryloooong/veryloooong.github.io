@@ -27,7 +27,7 @@
   const outline = document.querySelector("body > .blog-outline");
   const details = outline.querySelector("details");
   const list = outline.querySelector("ol");
-  const desktop = matchMedia("(min-width: 64rem)");
+  const desktop = matchMedia("(min-width: 80rem)");
   const firstLevel = Math.min(...headings.map(heading => Number(heading.tagName[1])));
   let fragmentTarget;
 
