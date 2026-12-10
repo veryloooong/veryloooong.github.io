@@ -14,6 +14,62 @@
   const activeTiles = new Map();
   let lastTile;
   let frame;
+  let useBitmap = typeof createImageBitmap === "function";
+  let bitmapPending = false;
+  let frameVersion = 0;
+  let cachedFrameKey;
+  let cachedFrame;
+  let fallbackContext;
+
+  function clearVideoFrame() {
+    frameVersion += 1;
+    cachedFrame?.close?.();
+    cachedFrame = undefined;
+    cachedFrameKey = undefined;
+  }
+
+  async function captureBitmap(key) {
+    bitmapPending = true;
+    const version = frameVersion;
+    try {
+      const bitmap = await createImageBitmap(video);
+      if (version !== frameVersion) {
+        bitmap.close();
+        return;
+      }
+      cachedFrame?.close?.();
+      cachedFrame = bitmap;
+      cachedFrameKey = key;
+    } catch {
+      useBitmap = false;
+    } finally {
+      bitmapPending = false;
+    }
+  }
+
+  function getVideoFrame() {
+    const quality = video.getVideoPlaybackQuality?.();
+    const key = quality?.totalVideoFrames ? quality.totalVideoFrames - quality.droppedVideoFrames : video.currentTime;
+    if (cachedFrameKey === key) return cachedFrame;
+
+    // Share one snapshot across tile draws to avoid repeatedly sampling the video element.
+    if (useBitmap) {
+      if (!bitmapPending) captureBitmap(key);
+      return cachedFrame;
+    }
+
+    fallbackContext ??= document.createElement("canvas").getContext("2d");
+    if (!fallbackContext) return poster;
+
+    const snapshot = fallbackContext.canvas;
+    if (snapshot.width !== video.videoWidth) snapshot.width = video.videoWidth;
+    if (snapshot.height !== video.videoHeight) snapshot.height = video.videoHeight;
+    fallbackContext.drawImage(video, 0, 0);
+    cachedFrame?.close?.();
+    cachedFrame = snapshot;
+    cachedFrameKey = key;
+    return cachedFrame;
+  }
 
   function draw(now) {
     frame = undefined;
@@ -29,11 +85,15 @@
     }
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
+    if (!activeTiles.size) return;
 
-    const hasVideoFrame = video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
-    const source = hasVideoFrame ? video : poster;
-    const sourceWidth = hasVideoFrame ? video.videoWidth : poster.naturalWidth;
-    const sourceHeight = hasVideoFrame ? video.videoHeight : poster.naturalHeight;
+    const source = video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA ? getVideoFrame() : poster;
+    if (!source) {
+      frame = requestAnimationFrame(draw);
+      return;
+    }
+    const sourceWidth = source === poster ? poster.naturalWidth : source.width;
+    const sourceHeight = source === poster ? poster.naturalHeight : source.height;
 
     if (!width || !height || !sourceWidth || !sourceHeight) {
       activeTiles.clear();
@@ -133,6 +193,8 @@
   window.addEventListener("touchmove", reactToTouch, { passive: true });
   window.addEventListener("touchend", endGesture);
   window.addEventListener("touchcancel", endGesture);
+  video.addEventListener("emptied", clearVideoFrame);
+  video.addEventListener("seeked", clearVideoFrame);
   reducedMotion.addEventListener("change", () => {
     activeTiles.clear();
     endGesture();
