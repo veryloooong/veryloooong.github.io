@@ -6,6 +6,7 @@
 }
 
 :root {
+  --ocean-tile-size: 28px;
   --foreground: #1a1916;
   --background: #f6f4ec;
   --control-border: #79766f;
@@ -59,7 +60,6 @@ a[href]:not(.letter-link):is(:hover, :focus-visible),
 }
 
 .ocean-background {
-  --ocean-tile-size: 28px;
   position: fixed;
   z-index: -1;
   inset: 0;
@@ -393,6 +393,11 @@ a[href]:not(.letter-link):is(:hover, :focus-visible),
 ::view-transition-old(section-title),
 ::view-transition-new(section-title) {
   mix-blend-mode: normal;
+}
+
+:root.theme-changing::view-transition-old(root),
+:root.theme-changing::view-transition-new(root) {
+  animation: none;
 }
 
 :root:active-view-transition-type(open-section)::view-transition-old(root),
