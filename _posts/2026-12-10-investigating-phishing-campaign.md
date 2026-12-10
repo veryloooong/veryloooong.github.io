@@ -1,6 +1,10 @@
-# Investigating a malware campaign from a shady “hacker” forum, from scratch, by hand, in the big 26
+---
+title: Investigating a phishing campaign from a shady “hacker” forum, from scratch, by hand, in the big 26
+---
 
-## The scheme
+Looking into a phishing campaign from a dark site.
+
+# The scheme
 
 While I was browsing a shady forum (basically, a cheap Breachforums bootleg) as part of work (think CTI), I received a DM from another account on the forum talking nonsense about a “Changelly exploit”:
 
@@ -30,7 +34,7 @@ Cells B12 and B13 combine together to create a full script. It’s quite obfusca
 
 ![][image7]
 
-## The analysis
+# The analysis
 
 I spent some time decoding this script. This is standard procedure before the LLM era: rename things for clarity, note down interesting findings, etc. This is very boring if you want to ask. But this obfuscation algorithm (no one will obfuscate by hand) uses some common tricks: lookup tables, array rotation, etc. I’m sure there were scripts made for this type of obfuscation, which I unfortunately never found. So back to manual labour it was.
 
@@ -58,7 +62,7 @@ From these details, the attack works like this:
 
 All in all, a slightly interesting campaign. It targets people browsing forums, so they can’t really disclose that they got scammed while looking for ways to scam others. This was documented before in November. The campaign is still running, but they keep changing the payload. Read it here: [Make \$500 in 30 Minutes": The Fake Changelly Exploit That Swaps Your Wallet Address \- ThreatMon](https://threatmon.io/make-500-in-30-minutes-the-fake-changelly-exploit-that-swaps-your-wallet-address/).
 
-## List of IOCs
+# List of IOCs
 
 | IOC                                                                                               | Description                                                                                          |
 | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -111,7 +115,7 @@ All in all, a slightly interesting campaign. It targets people browsing forums, 
 | `LhjK9MHtEDTCRFoS2rvWhPFZ8QjNSDEh35`                                                              | Attacker LTC receive address — 1 of 3, chosen at random per session                                  |
 | `45HhJM25JkYf9iPUMLHxumJ8jAKM5SPLw7trQJAA4B3nLfRqZEpNFMPhVssgok8bZNgy7vyuM8E4uTJNDipPM2j3PoB5CGC` | Attacker XMR receive address — 1 of 1, chosen at random per session                                  |
 
-## Extra
+# Extra
 
 By the way, I used an LLM, in this case MiniMax M4, and it did the equivalent of 2-3 human hours, with mostly tedious work, in 15 minutes. So try to use agents for your cyber workflows. Beg for Daybreak or CVP if needed, or just support the Chinese labs. Your sanity will thank you.
 

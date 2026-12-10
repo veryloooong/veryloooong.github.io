@@ -1,8 +1,5 @@
 ---
-layout: section
 title: Markdown Renderer Test Suite
-author: Test Suite
-version: 1.0
 tags: [markdown, commonmark, gfm, testing]
 ---
 
