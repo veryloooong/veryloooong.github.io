@@ -54,6 +54,8 @@ a[href]:not(.letter-link):is(:hover, :focus-visible),
 
 .home-page {
   isolation: isolate;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .ocean-background {
