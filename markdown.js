@@ -41,6 +41,25 @@
   }
 
   function formatMarkdown() {
+    for (const image of article.querySelectorAll("img[alt]")) {
+      const text = image.alt.trim();
+      if (!text || image.closest("figure")?.querySelector("figcaption")) continue;
+
+      const picture = image.closest("picture") ?? image;
+      const parent = picture.parentElement;
+      const media = parent.matches("a") && parent.children.length === 1 && !parent.textContent.trim()
+        ? parent
+        : picture;
+      const wrapper = document.createElement("span");
+      wrapper.className = "markdown-image";
+      const caption = document.createElement("span");
+      caption.className = "image-caption";
+      caption.textContent = text;
+      caption.setAttribute("aria-hidden", "true");
+      media.before(wrapper);
+      wrapper.append(media, caption);
+    }
+
     for (const table of article.querySelectorAll("table")) {
       const wrapper = document.createElement("div");
       wrapper.className = "markdown-table";
@@ -80,6 +99,7 @@
         { left: "\\(", right: "\\)", display: false },
         { left: "$", right: "$", display: false },
       ],
+      ignoredClasses: ["image-caption"],
       throwOnError: false,
       trust: false,
     });

@@ -56,6 +56,26 @@
   block-size: auto;
 }
 
+.markdown-body .markdown-image {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: top;
+}
+
+.markdown-body .markdown-image img {
+  display: block;
+}
+
+.markdown-body .image-caption {
+  display: block;
+  max-inline-size: 60ch;
+  margin-block-start: .4rem;
+  color: var(--md-comment);
+  font-size: .85em;
+  font-style: italic;
+  line-height: 1.5;
+}
+
 .markdown-body blockquote {
   margin: 0 0 1.25rem;
   padding: .75rem 1rem;
