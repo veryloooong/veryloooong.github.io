@@ -17,7 +17,7 @@
 </head>
 <body>
   <main class="section-page" id="section">
-    <a class="section-back" href="{{ '/' | relative_url }}">← veryloooong</a>
+    <a class="section-back" href="{{ page.back_url | default: '/' | relative_url | escape }}">← {{ page.back_label | default: 'veryloooong' | escape }}</a>
     <h1>{{ page.title | escape }}</h1>
     <article class="markdown-body">
       <template id="markdown-source">{{ content | escape }}</template>

@@ -51,11 +51,6 @@
   margin: 0 0 1.25rem;
 }
 
-.markdown-body a {
-  color: var(--md-link);
-  text-underline-offset: .18em;
-}
-
 .markdown-body img {
   max-inline-size: 100%;
   block-size: auto;
@@ -207,6 +202,26 @@
   padding-block-start: .75rem;
   border-block-start: 1px solid var(--md-border);
   font-size: .9em;
+}
+
+.markdown-body .post-list {
+  padding: 0;
+  list-style: none;
+}
+
+.markdown-body .post-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding-block: .65rem;
+  border-block-end: 1px solid var(--md-border);
+}
+
+.markdown-body .post-list time {
+  color: var(--md-comment);
+  font-size: .85em;
 }
 
 .markdown-body .katex-display {

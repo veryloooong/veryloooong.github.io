@@ -28,6 +28,30 @@ body {
   margin: 0;
 }
 
+a[href]:not(.letter-link),
+.letter-link[href] .letter-name {
+  color: inherit;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-thickness: .07em;
+  text-underline-offset: .18em;
+}
+
+a[href]:not(.letter-link):is(:hover, :focus-visible),
+.letter-link[href]:is(:hover, :focus-visible) .letter-name {
+  font-weight: 725;
+  text-decoration-thickness: .115em;
+  text-underline-offset: .24em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a[href]:not(.letter-link),
+  .letter-link[href] .letter-name {
+    transition: font-weight 160ms ease-out, text-decoration-thickness 160ms ease-out,
+      text-underline-offset 160ms ease-out;
+  }
+}
+
 .home-page {
   isolation: isolate;
 }
@@ -178,17 +202,10 @@ body {
 .letter-name {
   max-inline-size: 95%;
   font-size: clamp(.625rem, .029em, 1.375rem);
-  font-weight: 500;
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
   white-space: normal;
-}
-
-.letter-link:hover .letter-name,
-.letter-link:focus-visible .letter-name {
-  text-decoration: underline;
-  text-underline-offset: .2em;
 }
 
 .letter-link:focus-visible {
@@ -332,9 +349,7 @@ body {
 }
 
 .section-back {
-  color: inherit;
   font-size: .875rem;
-  text-underline-offset: .2em;
 }
 
 .section-page > h1 {

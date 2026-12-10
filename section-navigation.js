@@ -45,7 +45,12 @@
     const link = event.target.closest("a");
     if (link?.matches(".letter-link")) {
       rememberPosition();
-    } else if (link?.matches(".section-back") && pagePath(document.referrer) === home.pathname && history.length > 1) {
+    } else if (
+      link?.matches(".section-back")
+      && pagePath(link.href) === home.pathname
+      && pagePath(document.referrer) === home.pathname
+      && history.length > 1
+    ) {
       event.preventDefault();
       history.back();
     }
