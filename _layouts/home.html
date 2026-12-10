@@ -11,7 +11,7 @@
     <script src="intro.js"></script>
     <script src="section-navigation.js"></script>
     <link rel="stylesheet" href="styles.css" />
-    <title>veryloooong</title>
+    <title>{{ page.title | escape }}</title>
   </head>
   <body class="home-page">
     <div class="ocean-background" aria-hidden="true">
@@ -39,33 +39,21 @@
         <!-- header -->
         <header>
           <div class="intro-caption">
-            <p class="greeting">Hey, I am</p>
+            <p class="greeting">{{ page.greeting | escape }}</p>
             <button class="replay" type="button" hidden>Replay intro</button>
           </div>
           <div class="wordmark">
-            <h1>veryloooong.</h1>
+            <h1>{{ page.wordmark | escape }}</h1>
             <span class="typing-caret" aria-hidden="true"></span>
             <div class="letter-labels">
+              {% for source in page.sections %}
+              {% assign section = site.pages | where: "path", source | first %}
               <div>
-                <a class="letter-link" href="about/" hidden>
-                  <span class="letter-opening"><span class="letter-name">About me</span></span>
+                <a class="letter-link" href="{{ section.url | relative_url }}" hidden>
+                  <span class="letter-opening"><span class="letter-name">{{ section.title | escape }}</span></span>
                 </a>
               </div>
-              <div>
-                <a class="letter-link" href="work/" hidden>
-                  <span class="letter-opening"><span class="letter-name">What I do</span></span>
-                </a>
-              </div>
-              <div>
-                <a class="letter-link" href="blog/" hidden>
-                  <span class="letter-opening"><span class="letter-name">My blog</span></span>
-                </a>
-              </div>
-              <div>
-                <a class="letter-link" href="contact/" hidden>
-                  <span class="letter-opening"><span class="letter-name">Contact</span></span>
-                </a>
-              </div>
+              {% endfor %}
             </div>
           </div>
         </header>

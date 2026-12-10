@@ -337,19 +337,12 @@ body {
   text-underline-offset: .2em;
 }
 
-.section-page h1 {
+.section-page > h1 {
   inline-size: fit-content;
   margin: clamp(3rem, 9vh, 7rem) 0 1.75rem;
   font-size: clamp(2.5rem, 9vw, 6rem);
   font-weight: 900;
   line-height: 1;
-}
-
-.section-page p {
-  max-inline-size: 60ch;
-  margin: 0 0 1.25rem;
-  font-size: clamp(1rem, 1.8vw, 1.125rem);
-  line-height: 1.75;
 }
 
 @view-transition {

@@ -1,0 +1,228 @@
+.markdown-body {
+  --md-surface: #eeebe1;
+  --md-border: #c0bcb0;
+  --md-link: #164f80;
+  --md-keyword: #813b70;
+  --md-string: #1c643c;
+  --md-number: #934227;
+  --md-name: #215780;
+  --md-comment: #625e55;
+  --md-added: #1c643c;
+  --md-deleted: #9a2d37;
+  --md-mark: #f1dd9a;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme="dark"] .markdown-body {
+  --md-surface: #26241f;
+  --md-border: #5e5950;
+  --md-link: #a9cff4;
+  --md-keyword: #ecc0e3;
+  --md-string: #a8d8b2;
+  --md-number: #f2bb8e;
+  --md-name: #a9cff4;
+  --md-comment: #b8b1a3;
+  --md-added: #a8d8b2;
+  --md-deleted: #f4a6ab;
+  --md-mark: #5f4b23;
+}
+
+.markdown-body :where(h1, h2, h3, h4, h5, h6) {
+  margin: 2rem 0 .75rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.markdown-body h1 { font-size: 2rem; }
+.markdown-body h2 { font-size: 1.8rem; }
+.markdown-body h3 { font-size: 1.65rem; }
+.markdown-body h4 { font-size: 1.5rem; }
+.markdown-body h5 { font-size: 1.375rem; }
+.markdown-body h6 { font-size: 1.25rem; }
+
+.markdown-body > :first-child {
+  margin-block-start: 0;
+}
+
+.markdown-body p {
+  max-inline-size: 60ch;
+  margin: 0 0 1.25rem;
+}
+
+.markdown-body a {
+  color: var(--md-link);
+  text-underline-offset: .18em;
+}
+
+.markdown-body img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.markdown-body blockquote {
+  margin: 0 0 1.25rem;
+  padding: .75rem 1rem;
+  border-inline-start: 3px solid var(--md-link);
+  background: var(--md-surface);
+}
+
+.markdown-body blockquote p {
+  font-style: italic;
+}
+
+.markdown-body blockquote > :last-child,
+.markdown-body details > :last-child {
+  margin-block-end: 0;
+}
+
+.markdown-body .markdown-alert p {
+  font-style: normal;
+}
+
+.markdown-body .alert-title {
+  display: block;
+  margin-block-end: .35rem;
+  color: var(--md-link);
+}
+
+.markdown-body :where(ol, ul) {
+  margin: 0 0 1.25rem;
+  padding-inline-start: 1.6em;
+}
+
+.markdown-body :where(ol, ul) :where(ol, ul) {
+  margin-block: .2rem 0;
+}
+
+.markdown-body .task-list-item {
+  list-style: none;
+}
+
+.markdown-body .task-list-item-checkbox {
+  margin-inline: 0 .5em;
+  accent-color: var(--md-link);
+}
+
+.markdown-body :where(code, kbd, samp) {
+  padding: .12em .28em;
+  border-radius: .2rem;
+  background: var(--md-surface);
+  font-family: inherit;
+  font-size: .9em;
+}
+
+.markdown-body kbd {
+  border: 1px solid var(--md-border);
+}
+
+.markdown-body mark {
+  color: inherit;
+  background: var(--md-mark);
+}
+
+.markdown-body pre {
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--md-border);
+  border-radius: .25rem;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  background: var(--md-surface);
+  font-family: inherit;
+  font-size: .875em;
+  line-height: 1.55;
+}
+
+.markdown-body pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+.markdown-body .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt) { color: var(--md-keyword); }
+.markdown-body .highlight :is(.s, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .s1, .s2, .ss, .dl) { color: var(--md-string); }
+.markdown-body .highlight :is(.m, .mf, .mh, .mi, .mo, .il) { color: var(--md-number); }
+.markdown-body .highlight :is(.na, .nb, .nc, .nf, .nn, .nt) { color: var(--md-name); }
+.markdown-body .highlight :is(.c, .c1, .cm, .cp, .cs, .ch) { color: var(--md-comment); }
+.markdown-body .highlight .gi { color: var(--md-added); }
+.markdown-body .highlight .gd { color: var(--md-deleted); }
+
+.markdown-body .markdown-table {
+  max-inline-size: 100%;
+  margin-block-end: 1.25rem;
+  overflow-x: auto;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875em;
+}
+
+.markdown-body :where(th, td) {
+  padding: .55rem .7rem;
+  border: 1px solid var(--md-border);
+  text-align: start;
+  overflow-wrap: normal;
+}
+
+.markdown-body th {
+  background: var(--md-surface);
+}
+
+.markdown-body hr {
+  margin-block: 2rem;
+  border: 0;
+  border-block-start: 1px solid var(--md-border);
+}
+
+.markdown-body dt {
+  font-weight: 700;
+}
+
+.markdown-body dd {
+  margin: 0 0 .6rem 1.25rem;
+}
+
+.markdown-body details {
+  margin: 0 0 1.25rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--md-border);
+  border-radius: .25rem;
+}
+
+.markdown-body summary {
+  cursor: pointer;
+}
+
+.markdown-body details[open] summary {
+  margin-block-end: .6rem;
+}
+
+.markdown-body .footnotes {
+  padding-block-start: .75rem;
+  border-block-start: 1px solid var(--md-border);
+  font-size: .9em;
+}
+
+.markdown-body .katex-display {
+  max-inline-size: 100%;
+  padding-block: .2rem;
+  overflow-x: auto;
+}
+
+.markdown-body .markdown-diagram {
+  margin: 0 0 1.25rem;
+  padding: .75rem;
+  border: 1px solid var(--md-border);
+  border-radius: .25rem;
+}
+
+.markdown-body .markdown-diagram img {
+  display: block;
+  margin-inline: auto;
+}

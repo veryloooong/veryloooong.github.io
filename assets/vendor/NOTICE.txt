@@ -1,0 +1,9 @@
+DOMPurify 3.5.1
+https://github.com/cure53/DOMPurify/tree/3.5.1
+
+KaTeX 0.19.1
+https://github.com/KaTeX/KaTeX/tree/v0.19.1
+The bundled stylesheet references the shipped WOFF2 fonts.
+
+Mermaid 12.4.1
+https://github.com/mermaid-js/mermaid/tree/mermaid%4012.4.1
