@@ -195,13 +195,14 @@
     }
 
     function updateTheme() {
+      if (root.classList.contains("theme-changing")) return;
       const darkMode = root.dataset.theme === "dark";
       if (darkMode === currentTheme) return;
       currentTheme = darkMode;
       pending = pending.then(() => draw(darkMode)).catch(() => {});
     }
 
-    new MutationObserver(updateTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    new MutationObserver(updateTheme).observe(root, { attributes: true, attributeFilter: ["data-theme", "class"] });
     updateTheme();
   }
 

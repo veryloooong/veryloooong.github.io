@@ -395,6 +395,15 @@ a[href]:not(.letter-link):is(:hover, :focus-visible),
   mix-blend-mode: normal;
 }
 
+:root.theme-changing::view-transition,
+:root.theme-changing::view-transition-group(root),
+:root.theme-changing::view-transition-image-pair(root),
+:root.theme-changing::view-transition-old(root),
+:root.theme-changing::view-transition-new(root) {
+  pointer-events: none;
+}
+
+:root.theme-changing::view-transition-group(root),
 :root.theme-changing::view-transition-old(root),
 :root.theme-changing::view-transition-new(root) {
   animation: none;

@@ -13,25 +13,34 @@
     toggle?.setAttribute("aria-pressed", String(dark));
   }
 
-  function cascadeFrames() {
+  function createCascade() {
     const size = parseFloat(getComputedStyle(root).getPropertyValue("--ocean-tile-size"));
+    if (!(size > 0)) return null;
     const columns = Math.ceil(root.clientWidth / size);
     const rows = Math.ceil(root.clientHeight / size);
-    const frames = [];
+    if (!columns || !rows) return null;
 
-    // Trace the left edge of the revealed tiles from bottom to top.
-    for (let diagonal = 0; diagonal < columns + rows; diagonal += 1) {
-      const points = ["100% 0", "100% 100%"];
+    const steps = columns + rows - 1;
+    const right = (columns + rows) * size;
+    const bottom = rows * size;
+
+    // Trace one fixed staircase shape and step it diagonally across the viewport.
+    function polygon(shift) {
+      const points = [`${right}px 0px`, `${right}px ${bottom}px`];
       for (let row = rows - 1; row >= 0; row -= 1) {
-        const column = Math.max(0, columns - diagonal + row);
-        const x = column >= columns ? "100%" : `${column * size}px`;
-        const bottom = row === rows - 1 ? "100%" : `${(row + 1) * size}px`;
-        points.push(`${x} ${bottom}`, `${x} ${row * size}px`);
+        const x = (columns + row) * size - shift;
+        points.push(`${x}px ${(row + 1) * size}px`, `${x}px ${row * size}px`);
       }
-      frames.push({ clipPath: `polygon(${points.join(", ")})`, easing: "steps(1, end)" });
+      return `polygon(${points.join(", ")})`;
     }
 
-    return frames;
+    return {
+      steps,
+      frames: [
+        { clipPath: polygon(0) },
+        { clipPath: polygon(steps * size) },
+      ],
+    };
   }
 
   function transitionTheme() {
@@ -41,18 +50,28 @@
       return;
     }
 
+    const cascade = createCascade();
+    if (!cascade) {
+      applyTheme();
+      return;
+    }
+
     root.classList.add("theme-changing");
-    themeTransition = document.startViewTransition(applyTheme);
-    themeTransition.ready.then(() => {
-      root.animate(cascadeFrames(), {
+    const transition = document.startViewTransition(applyTheme);
+    themeTransition = transition;
+    transition.ready.then(() => {
+      root.animate(cascade.frames, {
         duration: 560,
+        easing: `steps(${cascade.steps}, end)`,
         fill: "both",
         pseudoElement: "::view-transition-new(root)",
       });
-    }).catch(() => themeTransition?.skipTransition());
-    themeTransition.finished.then(() => {
-      root.classList.remove("theme-changing");
-      themeTransition = undefined;
+    }).catch(() => transition.skipTransition());
+    transition.finished.finally(() => {
+      if (themeTransition === transition) {
+        root.classList.remove("theme-changing");
+        themeTransition = undefined;
+      }
     });
   }
 
