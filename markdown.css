@@ -33,6 +33,7 @@
   margin: 2rem 0 .75rem;
   font-weight: 750;
   line-height: 1.25;
+  scroll-margin-block-start: 24px;
 }
 
 .markdown-body h1 { font-size: 2rem; }
@@ -242,6 +243,88 @@
 .markdown-body .post-list time {
   color: var(--md-comment);
   font-size: .85em;
+}
+
+.blog-outline {
+  position: fixed;
+  z-index: 3;
+  inset-inline-start: max(24px, env(safe-area-inset-left, 0px));
+  inset-block-end: max(24px, env(safe-area-inset-bottom, 0px));
+  border: 1px solid var(--control-border);
+  border-radius: .2rem;
+  background: var(--background);
+}
+
+.blog-outline:has(details[open]) {
+  inline-size: min(16rem, 100vw - 48px);
+}
+
+.blog-outline summary {
+  padding: .65rem .75rem;
+  font-size: .875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.blog-outline nav {
+  max-block-size: min(60svh, 28rem);
+  padding: 0 .75rem .75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  font-size: .8rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.blog-outline ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-outline li {
+  padding-inline-start: calc(var(--heading-depth) * .5rem);
+}
+
+.blog-outline a {
+  display: block;
+  padding-block: .25rem;
+}
+
+@media (min-width: 64rem) {
+  body:has(> .blog-outline:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(10rem, 14rem) minmax(0, 56rem);
+    align-items: start;
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 3rem);
+    padding-inline: max(24px, 4vw);
+  }
+
+  .blog-outline,
+  .blog-outline:has(details[open]) {
+    position: sticky;
+    inset: 24px auto auto;
+    inline-size: auto;
+    z-index: auto;
+  }
+
+  .blog-outline nav {
+    max-block-size: calc(100svh - 6rem);
+  }
+
+  .blog-outline:not([hidden]) ~ .section-page {
+    container-type: inline-size;
+    min-inline-size: 0;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .blog-outline:not([hidden]) ~ .section-page > h1 {
+    font-size: clamp(2.5rem, 11cqi, 6rem);
+    overflow-wrap: anywhere;
+  }
 }
 
 .markdown-body .katex-display {

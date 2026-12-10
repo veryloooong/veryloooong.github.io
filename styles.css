@@ -107,6 +107,7 @@ a[href]:not(.letter-link):is(:hover, :focus-visible),
 
 .replay,
 .scroll-back,
+.scroll-top,
 .ocean-toggle,
 .theme-toggle {
   border: 1px solid var(--control-border);
@@ -125,6 +126,7 @@ a[href]:not(.letter-link):is(:hover, :focus-visible),
 
 .replay:hover:not([aria-disabled="true"]),
 .scroll-back:hover,
+.scroll-top:hover,
 .ocean-toggle:hover,
 .theme-toggle:hover {
   background: var(--control-hover);
@@ -284,23 +286,43 @@ a[href]:not(.letter-link):is(:hover, :focus-visible),
   gap: .5rem;
 }
 
-.page-controls button {
+.page-controls button,
+.scroll-top {
   min-block-size: 2.75rem;
   padding-inline: .85rem;
   background: var(--background);
 }
 
-.scroll-back {
-  display: none;
+.scroll-top {
+  position: fixed;
+  z-index: 2;
+  inset-inline-end: max(24px, env(safe-area-inset-right, 0px));
+  inset-block-end: max(24px, env(safe-area-inset-bottom, 0px));
 }
 
+.scroll-back,
+.scroll-top {
+  display: none;
+  opacity: 0;
+}
+
+.scroll-top.is-visible,
 :root:not(.intro-fading, .intro-running) .scroll-back.is-visible {
   display: block;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .scroll-back.is-visible {
-    animation: fade-in 180ms ease-out;
+  .scroll-back,
+  .scroll-top {
+    transition: opacity 180ms ease-out, display 180ms allow-discrete;
+  }
+
+  @starting-style {
+    .scroll-top.is-visible,
+    :root:not(.intro-fading, .intro-running) .scroll-back.is-visible {
+      opacity: 0;
+    }
   }
 }
 

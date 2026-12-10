@@ -1,3 +1,7 @@
+{%- assign is_blog = false -%}
+{%- if page.collection == "posts" or page.layout == "blog" -%}
+  {%- assign is_blog = true -%}
+{%- endif -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,11 +15,25 @@
   <script src="{{ '/section-navigation.js' | relative_url }}"></script>
   <script src="{{ '/assets/vendor/dompurify/purify.min.js' | relative_url }}" defer blocking="render"></script>
   <script src="{{ '/markdown.js' | relative_url }}" defer blocking="render"></script>
+  {% if is_blog %}
+  <script src="{{ '/blog-navigation.js' | relative_url }}" defer blocking="render"></script>
+  {% endif %}
   <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/markdown.css' | relative_url }}">
   <title>{{ page.title | escape }} · veryloooong</title>
 </head>
 <body>
+  {% if is_blog %}
+  <aside class="blog-outline" aria-label="Page outline" hidden>
+    <details>
+      <summary>On this page</summary>
+      <nav aria-label="Post headings">
+        <ol></ol>
+      </nav>
+    </details>
+  </aside>
+  <button class="scroll-top" type="button" inert><span aria-hidden="true">↑</span> Back to top</button>
+  {% endif %}
   <main class="section-page" id="section">
     <a class="section-back" href="{{ page.back_url | default: '/' | relative_url | escape }}">← {{ page.back_label | default: 'veryloooong' | escape }}</a>
     <h1>{{ page.title | escape }}</h1>
